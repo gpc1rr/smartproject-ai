@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartProject AI</title>
+<meta name="claude:search" content="A bilingual English and Arabic project risk and delay predictor for any project type: construction, infrastructure, software, events and operations. Add projects, see forecast finish dates, analyze a short note into a risk score, action plan and email, and track actions in a risk register. Navy header, white cards, gold accents. Also known as a PMO dashboard or project risk tracker.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <svg class="sky" viewBox="0 0 760 330" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <path d="M150 0V330M270 0V330M390 0V330M510 0V330M630 0V330M750 0V330" stroke="#ffffff" stroke-opacity=".07"/>
+    <g fill="#2a4675"><rect x="150" y="82" width="190" height="20" rx="10"/><rect x="270" y="118" width="210" height="20" rx="10"/><rect x="360" y="154" width="170" height="20" rx="10"/><rect x="420" y="190" width="230" height="20" rx="10"/><rect x="560" y="226" width="190" height="20" rx="10"/><rect x="640" y="262" width="120" height="20" rx="10"/></g>
+    <g fill="#5876a8"><rect x="150" y="82" width="190" height="20" rx="10"/><rect x="270" y="118" width="170" height="20" rx="10"/><rect x="360" y="154" width="120" height="20" rx="10"/><rect x="420" y="190" width="72" height="20" rx="10"/></g>
+    <path d="M340 92H352V128M480 128H492V164M530 164H542V200" stroke="#7f97bf" stroke-width="2" fill="none"/>
+    <path d="M500 0V330" stroke="#c59b27" stroke-width="2.5"/><path d="M650 200l11-11 11 11-11 11z" fill="#c59b27"/>
+  </svg>
+  <div class="w">
+    <div class="top">
+      <svg class="logo" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="12" fill="#fff"/><rect x="9" y="11" width="17" height="6" rx="3" fill="#0f1e36"/><rect x="15" y="20" width="22" height="6" rx="3" fill="#c59b27"/><rect x="23" y="29" width="14" height="6" rx="3" fill="#0f1e36"/></svg>
+      <div><h1>SmartProject AI</h1><p class="sub" data-i="sub"></p></div>
+      <div class="acts">
+        <div class="lang" role="group" aria-label="Language / اللغة"><button id="b-en" lang="en">English</button><button id="b-ar" lang="ar">العربية</button></div>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span data-i="k1"></span><b id="v1"></b><span id="n1"></span></div>
+      <div class="kpi"><span data-i="k2"></span><b id="v2"></b><span id="n2"></span></div>
+      <div class="kpi"><span data-i="k3"></span><b id="v3"></b><span data-i="n3"></span></div>
+      <div class="kpi"><span data-i="k4"></span><b id="idx"></b><span id="idxn"></span></div>
+    </div>
+    <nav id="nav"><a href="#analyze" data-i="t1"></a><a href="#projects" data-i="t2"></a><a href="#register" data-i="t3"></a></nav>
+  </div>
+</header>
+
+<main class="w">
+  <div id="v-analyze" class="hero">
+    <div class="stack2">
+      <section class="card in" aria-labelledby="h-in">
+        <div><h2 id="h-in" data-i="hin"></h2><p class="mut" data-i="hinp"></p></div>
+        <div><label for="proj" data-i="lp"></label><select id="proj"></select></div>
+        <div><label for="note" data-i="ln"></label><textarea id="note" maxlength="1200" aria-describedby="err"></textarea></div>
+        <div><span class="lb" data-i="ls"></span><div class="pills" id="pills"></div></div>
+        <p id="err" role="alert"></p>
+        <button id="go"></button>
+      </section>
+      <section class="card gl"><div class="hd"><h3 data-i="hg"></h3></div><div id="glance"></div></section>
+    </div>
+    <section class="card out" id="out" aria-live="polite">
+      <div class="sum" id="sum">
+        <div class="gauge"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="#e8ebf0" stroke-width="16"/><circle id="arc" cx="100" cy="100" r="86" fill="none" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" transform="rotate(-90 100 100)"/></svg><div><span id="num">0%</span><span id="lvl"></span></div></div>
+        <div><p class="mut" id="pname"></p><h2 id="head"></h2>
+          <div class="imp"><div><span class="mut" data-i="ld"></span><b id="days"></b></div><div><span class="mut" data-i="lc"></span><b id="cat"></b></div></div>
+          <div class="trg" id="trg"></div></div>
+      </div>
+      <div><div class="hd"><h3 data-i="hp"></h3><span class="mut" id="done"></span></div><div id="steps"></div></div>
+      <div><div class="hd"><h3 data-i="he"></h3></div>
+        <div class="mail"><dl><dt data-i="to"></dt><dd id="tov"></dd><dt data-i="sj"></dt><dd id="subj"></dd></dl><div id="body" tabindex="0"></div></div></div>
+      <div class="bt"><button class="btn pri" id="copy" data-i="cp"></button><button class="btn" id="exp" data-dl data-i="ex"></button></div>
+      <p class="mut" id="src"></p>
+    </section>
+    <section class="card none" id="blank" hidden><h2 data-i="bl"></h2><p class="mut" data-i="blp"></p></section>
+  </div>
+
+  <div id="v-projects" hidden>
+    <section class="card bar2"><div><h2 data-i="hr"></h2><p class="mut" data-i="hrp"></p></div>
+      <div class="tools"><input id="find" type="search"><div class="seg" id="seg"></div><button class="btn pri" id="add" data-i="ad"></button></div></section>
+    <div class="grid" id="cards"></div>
+  </div>
+
+  <div id="v-register" hidden>
+    <section class="card bar2"><div><h2 data-i="hl"></h2><p class="mut" data-i="hlp"></p></div>
+      <div class="tools"><select id="rproj"></select><div class="seg" id="rseg"></div><button class="btn" id="csv" data-dl data-i="cs"></button></div></section>
+    <div id="entries"></div>
+  </div>
+
+  <section class="card data"><div><h3 data-i="hd"></h3><p class="mut" data-i="hdp"></p></div>
+    <div class="tools"><button class="btn" id="bak" data-dl data-i="bk"></button><button class="btn" id="res" data-i="rs"></button><input type="file" id="file" accept=".json" hidden><button class="btn dng" id="demo" data-i="dm"></button><button class="btn dng" id="wipe" data-i="wp"></button></div></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt"><form id="form" novalidate>
+  <h2 class="full" id="dt"></h2>
+  <div class="full"><label for="f-name" data-i="f1"></label><input id="f-name" maxlength="90"></div>
+  <div><label for="f-sector" data-i="f2"></label><select id="f-sector"></select></div>
+  <div><label for="f-city" data-i="f3"></label><input id="f-city" maxlength="50"></div>
+  <div><label for="f-start" data-i="f4"></label><input id="f-start" type="date"></div>
+  <div><label for="f-end" data-i="f5"></label><input id="f-end" type="date"></div>
+  <div><label for="f-prog" data-i="f6"></label><input id="f-prog" type="number" min="0" max="100" inputmode="decimal"></div>
+  <div><label for="f-mgr" data-i="f7"></label><input id="f-mgr" maxlength="70"></div>
+  <div><label for="f-budget" data-i="f8"></label><input id="f-budget" type="number" min="0" inputmode="decimal"></div>
+  <div><label for="f-spent" data-i="f9"></label><input id="f-spent" type="number" min="0" inputmode="decimal"></div>
+  <p class="full late" id="ferr" role="alert"></p>
+  <div class="bt full"><button class="btn pri" type="submit" data-i="sv"></button><button class="btn" type="button" id="cancel" data-i="cn"></button><button class="btn dng" type="button" id="del" data-i="dl"></button></div>
+</form></dialog>
+
+<footer><div class="w"><p data-i="ft"></p></div></footer>
+<div id="toast" role="status"></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
